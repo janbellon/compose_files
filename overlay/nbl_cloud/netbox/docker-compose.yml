@@ -14,6 +14,7 @@ services:
       - ./config:/etc/netbox/config:z,ro
     networks:
       - caddy
+      - mailserver
 
   netbox_worker:
     <<: *netbox
@@ -30,4 +31,6 @@ services:
 
 networks:
   caddy:
+    external: true
+  mailserver:
     external: true
