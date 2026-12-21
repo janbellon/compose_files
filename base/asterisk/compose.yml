@@ -1,0 +1,11 @@
+services:
+  asterisk:
+    container_name: asterisk
+    image: andrius/asterisk:23.6.0_debian-trixie
+    restart: unless-stopped
+    volumes:
+    - asterisk-data:/var/lib/asterisk
+
+volumes:
+  asterisk-data:
+    driver: local
