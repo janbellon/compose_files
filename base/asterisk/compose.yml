@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     volumes:
     - asterisk-data:/var/lib/asterisk
+    - /var/log/asterisk:/var/log/asterisk
 
 volumes:
   asterisk-data:
