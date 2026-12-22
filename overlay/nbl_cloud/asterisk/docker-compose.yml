@@ -7,4 +7,5 @@ services:
     volumes:
       - ./priv_config:/etc/asterisk
       - ./priv_sounds:/var/lib/asterisk/sounds/custom:ro
+      - ./priv_sounds_fr:/var/lib/asterisk/sounds/fr:ro
       - /etc/ssl/sip.enpos.fr:/certs/sip.enpos.fr:ro
