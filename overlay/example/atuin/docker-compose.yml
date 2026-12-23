@@ -1,0 +1,17 @@
+include:
+  - ../../../base/atuin/compose.yml
+
+services:
+  atuin:
+    volumes:
+      - ./config:/config
+    env_file:
+      - path: override.env
+        required: true
+    ports:
+      - 8888:8888
+
+  atuin_db:
+    env_file:
+      - path: override.env
+        required: true
