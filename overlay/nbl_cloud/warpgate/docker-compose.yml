@@ -1,0 +1,19 @@
+include:
+  - ../../../base/warpgate/compose.yml
+
+services:
+  warpgate:
+    labels:
+      caddy: ${DOMAIN}
+      caddy.reverse_proxy: "http://warpgate:8888"
+      caddy.tls: /certs/${CERT_DOMAIN}/fullchain.pem /certs/${CERT_DOMAIN}/privkey.pem
+
+    ports:
+      - ${WARPGATE_SSH_PORT}:2222
+
+    networks:
+      - caddy
+
+networks:
+  caddy:
+    external: true

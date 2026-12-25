@@ -1,0 +1,11 @@
+services:
+  warpgate:
+    image: ghcr.io/warp-tech/warpgate:0.29.1
+    restart: unless-stopped
+    container_name: warpgate
+    volumes:
+      - warpgate_data:/data
+
+volumes:
+  warpgate_data:
+    driver: local

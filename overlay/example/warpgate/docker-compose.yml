@@ -1,0 +1,8 @@
+include:
+  - ../../../base/warpgate/compose.yml
+
+services:
+  warpgate:
+    ports:
+      - 8888:8888
+      - 2222:2222
