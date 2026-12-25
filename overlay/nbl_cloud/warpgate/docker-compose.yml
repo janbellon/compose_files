@@ -5,7 +5,9 @@ services:
   warpgate:
     labels:
       caddy: ${DOMAIN}
-      caddy.reverse_proxy: "http://warpgate:8888"
+      caddy.reverse_proxy: "https://warpgate:8888"
+      caddy.reverse_proxy.transport: http
+      caddy.revese_proxy.transport.tls_insecure_skip_verify: ""
       caddy.tls: /certs/${CERT_DOMAIN}/fullchain.pem /certs/${CERT_DOMAIN}/privkey.pem
 
     ports:
