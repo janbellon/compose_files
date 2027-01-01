@@ -10,6 +10,7 @@ services:
     volumes:
       - ./priv_data:/usr/share/nginx/html:ro
       - ./site.conf:/etc/nginx/conf.d/site.conf:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     networks:
       - caddy
 
